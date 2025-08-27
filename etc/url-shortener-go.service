@@ -1,0 +1,14 @@
+[Unit]
+Description=Simple URL shortener in Go
+After=network.target
+
+[Service]
+Type=simple
+PIDFile=/var/run/my-link-shortener.pid
+ExecStart=/usr/bin/my-link-shortener --url-storage bolt --bolt-db /var/lib/my-link-shortener/bolt.db
+User=http
+Group=http
+WorkingDirectory=/var/lib/my-link-shortener
+
+[Install]
+WantedBy=multi-user.target
